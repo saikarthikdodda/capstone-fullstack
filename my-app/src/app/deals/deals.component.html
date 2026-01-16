@@ -1,0 +1,108 @@
+<h2>Deals</h2>
+
+<table border="1" cellpadding="6">
+  <thead>
+    <tr>
+      <th>Client</th>
+      <th>Type</th>
+      <th>Sector</th>
+      <th>Value</th>
+      <th>Stage</th>
+      <th>Summary</th>
+      <th>Created By</th>
+      <th>Created At</th>
+      <th>Notes</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let d of deals">
+      <td>{{ d.clientName }}</td>
+
+    <td>
+  <span *ngIf="editId !== d.id">{{ d.dealType }}</span>
+
+  <select *ngIf="editId === d.id"
+          [(ngModel)]="editedType">
+    <option *ngFor="let t of dealTypes" [value]="t">
+      {{ t }}
+    </option>
+  </select>
+</td>
+
+     <td>
+  <span *ngIf="editId !== d.id">{{ d.sector }}</span>
+  <input *ngIf="editId === d.id" [(ngModel)]="editedSector">
+</td>
+      <!-- VALUE -->
+      <td>
+        <span *ngIf="editId !== d.id">{{ d.dealValue }}</span>
+        <input *ngIf="editId === d.id && isAdmin()"
+               type="number"
+               [(ngModel)]="editedValue">
+        <span *ngIf="editId === d.id && !isAdmin()">{{ d.dealValue }}</span>
+      </td>
+
+      <!-- STAGE -->
+      <td>
+        <span *ngIf="editId !== d.id">{{ d.currentStage }}</span>
+        <select *ngIf="editId === d.id" [(ngModel)]="editedStage">
+          <option *ngFor="let s of stages" [value]="s">{{ s }}</option>
+        </select>
+      </td>
+
+      <td>
+  <span *ngIf="editId !== d.id">{{ d.summary }}</span>
+
+  <textarea *ngIf="editId === d.id"
+            rows="2"
+            [(ngModel)]="editedSummary">
+  </textarea>
+</td>
+
+
+      <td>{{ d.createdBy }}</td>
+      <td>{{ d.createdAt | date:'short' }}</td>
+
+      <!-- NOTES -->
+<td>
+  <!-- Existing notes -->
+  <div *ngFor="let n of d.notes">
+    <strong>{{ n.userId }}:</strong> {{ n.note }}
+  </div>
+
+  <!-- Add Note button -->
+  <button *ngIf="noteDealId !== d.id"
+          (click)="openNote(d.id)">
+    Add Note
+  </button>
+
+  <!-- Note editor -->
+  <div *ngIf="noteDealId === d.id">
+    <textarea
+      rows="2"
+      placeholder="Enter note"
+      [(ngModel)]="newNote">
+    </textarea>
+
+    <br />
+
+    <button (click)="saveNote(d)">Save</button>
+    <button (click)="cancelNote()">Cancel</button>
+  </div>
+</td>
+
+
+      <!-- ACTIONS -->
+      <td>
+        <button *ngIf="editId !== d.id" (click)="edit(d)">Edit</button>
+        <button *ngIf="editId === d.id" (click)="save(d)">Save</button>
+        <button *ngIf="editId === d.id" (click)="cancel()">Cancel</button>
+        <button *ngIf="editId === d.id && isAdmin()" (click)="delete(d.id)">
+          Delete
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>

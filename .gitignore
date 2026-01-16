@@ -1,0 +1,18 @@
+# IDE files
+.idea/
+.vscode/
+
+# Node
+node_modules/
+
+# Java
+target/
+*.class
+
+# Env & secrets
+*.pem
+.env
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,50 @@
+<h3>Users</h3>
+
+<table border="1" cellpadding="6">
+  <tr>
+    <th>Username</th>
+    <th>Email</th>
+    <th>Role</th>
+    <th>Status</th>
+    <th>Created At</th>
+    <th *ngIf="isAdmin">Action</th>
+  </tr>
+
+  <tr *ngFor="let u of users">
+    <td>{{ u.username }}</td>
+    <td>{{ u.email }}</td>
+    <td>{{ u.role | uppercase }}</td>
+
+
+    <!-- Status -->
+    <td>
+      <span *ngIf="u.active; else inactive" style="color:green;">
+        Active
+      </span>
+      <ng-template #inactive>
+        <span style="color:red;">Inactive</span>
+      </ng-template>
+    </td>
+
+    <td>{{ u.createdAt | date:'medium' }}</td>
+
+ 
+    <!-- ✅ Action -->
+<td *ngIf="isAdmin">
+  <!-- ONLY show toggle for USER role (case-insensitive) -->
+  <button
+    *ngIf="u.role?.toUpperCase() === 'USER'"
+    (click)="toggle(u)">
+    {{ u.active ? 'Deactivate' : 'Activate' }}
+  </button>
+
+  <!-- ADMIN row info -->
+  <span
+    *ngIf="u.role?.toUpperCase() === 'ADMIN'"
+    style="color:gray;">
+    Protected
+  </span>
+</td>
+
+  </tr>
+</table>

@@ -1,0 +1,23 @@
+<h3>Create Deal</h3>
+
+<form #dealForm="ngForm" (ngSubmit)="submit(dealForm)" novalidate>
+
+  <div class="error" *ngIf="dealForm.submitted && dealForm.invalid">
+    Please fill all required fields before submitting the form.
+  </div>
+
+  <label>Client Name</label><br />
+  <input type="text" [(ngModel)]="deal.clientName" name="clientName" required /><br /><br />
+
+  <label>Deal Type</label><br />
+  <input type="text" [(ngModel)]="deal.dealType" name="dealType" required /><br /><br />
+
+  <label>Sector</label><br />
+  <input type="text" [(ngModel)]="deal.sector" name="sector" required /><br /><br />
+
+  <label>Summary</label><br />
+  <textarea [(ngModel)]="deal.summary" name="summary" required></textarea><br /><br />
+
+  <button type="submit">Create Deal</button>
+
+</form>

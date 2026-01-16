@@ -1,0 +1,162 @@
+/* ===============================
+   PAGE CONTAINER
+================================ */
+body {
+  background: #f5f7fb;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===============================
+   PAGE TITLE
+================================ */
+h1 {
+  font-size: 28px;
+  color: #0b1c2d;
+  margin-bottom: 5px;
+}
+
+h1 + p {
+  color: #6b7280;
+  margin-bottom: 15px;
+}
+
+/* ===============================
+   NAV BUTTONS
+================================ */
+button {
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  margin-right: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* ===============================
+   DEALS TABLE
+================================ */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* Table Header */
+th {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #f8fafc;
+  font-size: 13px;
+  padding: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Table Body */
+td {
+  padding: 12px;
+  font-size: 13px;
+  color: #111827;
+  vertical-align: top;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* Hover effect */
+tbody tr:hover {
+  background: #f1f5f9;
+}
+
+/* ===============================
+   STAGE BADGES
+================================ */
+td:nth-child(5) {
+  font-weight: bold;
+}
+
+td:nth-child(5):contains("PROSPECT") {
+  color: #2563eb;
+}
+
+td:nth-child(5):contains("UNDER_EVALUATION") {
+  color: #ca8a04;
+}
+
+td:nth-child(5):contains("TERMSHEET_SUBMITTED") {
+  color: #16a34a;
+}
+
+/* ===============================
+   NOTES SECTION
+================================ */
+td ul {
+  padding-left: 0;
+  margin: 0;
+}
+
+td ul li {
+  list-style: none;
+  background: #f8fafc;
+  border-left: 4px solid #2563eb;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  font-size: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+/* Username highlight in notes */
+td ul li b {
+  color: #1e40af;
+}
+
+/* Add Note button */
+td button {
+  background: #e0e7ff;
+  color: #1e3a8a;
+  font-size: 12px;
+  padding: 5px 10px;
+  margin-top: 6px;
+  border-radius: 6px;
+}
+
+td button:hover {
+  background: #c7d2fe;
+}
+
+/* ===============================
+   ACTION BUTTONS
+================================ */
+td:last-child button {
+  background: #16a34a;
+  color: white;
+  font-size: 12px;
+  padding: 6px 12px;
+}
+
+td:last-child button:hover {
+  background: #15803d;
+}
+
+/* ===============================
+   RESPONSIVE SAFETY
+================================ */
+@media (max-width: 1200px) {
+  table {
+    font-size: 12px;
+  }
+}
+.read-only {
+  opacity: 0.6;
+  pointer-events: none;
+}

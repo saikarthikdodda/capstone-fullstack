@@ -1,0 +1,29 @@
+<!-- <div class="hero">
+  <div class="hero-overlay">
+    <h1>Investment Banking Deal Pipeline</h1>
+    <p>Track • Manage • Close Deals Efficiently</p>
+  </div>
+</div> -->
+<div class="header-wrapper">
+  <div class="hero">
+    <div class="hero-overlay">
+      <h1>Investment Banking Deal Pipeline</h1>
+      <p>Track • Manage • Close Deals Efficiently</p>
+    </div>
+  </div>
+
+<nav>
+  <!-- BOTH -->
+  <button (click)="go('deals')">Deals</button>
+  <button (click)="go('create-deal')">Create Deal</button>
+
+  <!-- ADMIN ONLY -->
+  <button *ngIf="isAdmin" (click)="go('users')">Users</button>
+  <button *ngIf="isAdmin" (click)="go('create-user')">Create User</button>
+
+  <button (click)="logout()">Logout</button>
+</nav>
+
+<hr />
+
+<router-outlet></router-outlet>

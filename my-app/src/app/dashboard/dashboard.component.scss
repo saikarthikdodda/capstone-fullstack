@@ -1,0 +1,139 @@
+/* ===============================
+   DASHBOARD HEADER AREA
+================================ */
+
+:host {
+  display: block;
+  background: #f8fafc;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+/* Title */
+h1 {
+  font-size: 30px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+/* Subtitle */
+h1 + p {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 18px;
+}
+
+/* ===============================
+   NAV BAR LINE
+================================ */
+
+hr {
+  border: none;
+  height: 2px;
+  background: linear-gradient(to right, #2563eb, #38bdf8);
+  margin: 18px 0 30px;
+}
+
+/* ===============================
+   BUTTON NAVIGATION BAR
+================================ */
+
+/* Wrap illusion for header buttons */
+button {
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 999px;
+  cursor: pointer;
+  border: 1px solid #c7d2fe;
+  background: white;
+  color: #1e293b;
+  transition: all 0.25s ease;
+  margin-right: 14px;
+}
+
+/* Hover */
+button:hover {
+  background: #eef2ff;
+  color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+/* ===============================
+   PRIMARY NAV BUTTONS
+================================ */
+
+/* Deals & Users */
+button:nth-of-type(1),
+button:nth-of-type(3) {
+  background: linear-gradient(135deg, #1e40af, #2563eb);
+  color: white;
+  border: none;
+}
+
+/* ===============================
+   CREATE ACTION BUTTONS
+================================ */
+
+button:nth-of-type(2),
+button:nth-of-type(4) {
+  background: #ecfeff;
+  border: 1px dashed #67e8f9;
+  color: #0369a1;
+}
+
+/* ===============================
+   LOGOUT BUTTON (RIGHT SIDE)
+================================ */
+
+button:last-of-type {
+  float: right;
+  margin-right: 0;
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+/* Logout hover */
+button:last-of-type:hover {
+  background: #fecaca;
+}
+
+/* Clear float so layout doesn’t break */
+button:last-of-type::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* ===============================
+   SPACING AFTER HEADER
+================================ */
+
+router-outlet + * {
+  margin-top: 30px;
+}
+
+.header-wrapper {
+  background-image: 
+    linear-gradient(
+      rgba(255, 255, 255, 0.88),
+      rgba(255, 255, 255, 0.88)
+    ),
+    url('https://images.unsplash.com/photo-1520607162513-77705c0f0d4a');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  padding: 24px 32px;
+}
+
+/* Keep your existing blue line intact */
+.header-divider {
+  border: none;
+  height: 2px;
+  background: linear-gradient(to right, #1d4ed8, #3b82f6);
+  margin: 0;
+}

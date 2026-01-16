@@ -1,0 +1,14 @@
+<h2>All Users</h2>
+
+<button>Create User</button>
+
+<table>
+  <tr>
+    <th>Username</th>
+    <th>Role</th>
+  </tr>
+  <tr *ngFor="let user of users">
+    <td>{{ user.username }}</td>
+    <td>{{ user.role }}</td>
+  </tr>
+</table>

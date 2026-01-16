@@ -1,0 +1,27 @@
+ <h3>Create User</h3>
+
+<form #userForm="ngForm" (ngSubmit)="submit(userForm)" novalidate>
+
+   <div class="error" *ngIf="userForm.submitted && userForm.invalid">
+    Please fill all required fields before submitting the form.
+  </div>
+
+  <label>Username</label><br>
+  <input [(ngModel)]="user.username" name="username" required ><br><br>
+
+  <label>Email</label><br>
+  <input [(ngModel)]="user.email" name="email" type="email" required ><br><br>
+
+  <label>Password</label><br>
+  <input [(ngModel)]="user.password" name="password" type="password" required><br><br>
+
+  <label>Role</label><br>
+  <select [(ngModel)]="user.role" name="role" required>
+    <option value="" disabled>Select Role</option>
+    <option value="ADMIN">ADMIN</option>
+    <option value="USER">USER</option>
+  </select><br><br>
+
+  <button type="submit">Create User</button>
+
+</form>
